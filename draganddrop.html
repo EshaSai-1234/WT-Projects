@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<head>
+<style>
+.item {
+width: 100px;
+height: 100px;
+background: orange;
+margin: 10px;
+cursor: move;
+}
+.box {
+width: 300px;
+height: 200px;
+border: 2px solid black;
+margin: 20px;
+padding: 10px;
+}
+</style>
+</head>
+<body>
+<h2>Drag the Orange Box</h2>
+<div class="box" id="box1">
+<div class="item" draggable="true" id="item1"></div>
+</div>
+<div class="box" id="box2"></div>
+<script>
+var item = document.getElementById('item1');
+var box1 = document.getElementById('box1');
+var box2 = document.getElementById('box2');
+
+//When drag starts
+item.ondragstart = function() {
+console.log('Drag started');
+}
+
+//Allow drag
+box1.ondragover = function(e) {
+e.preventDefault();
+}
+box2.ondragover = function(e) {
+e.preventDefault();
+}
+
+//Drop item
+box1.ondrop = function(e) {
+e.preventDefault();
+box1.appendChild(item);
+}
+
+box2.ondrop = function(e) {
+e.preventDefault();
+box2.appendChild(item);
+}
+</script>
+</div>
+</body>
+</html>
